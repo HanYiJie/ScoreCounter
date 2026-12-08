@@ -1,10 +1,8 @@
-# Gradle / Android
+﻿# Gradle / Android
 .gradle/
 build/
 **/build/
 local.properties
-*.apk
-*.aab
 *.ap_
 *.dex
 captures/
@@ -19,6 +17,9 @@ captures/
 
 # Local tooling copies
 _gradle/
+_gh/
+_gh.msi
+_gh.zip
 gradle-*-bin.zip
 .DS_Store
 Thumbs.db
@@ -28,7 +29,5 @@ Thumbs.db
 *.keystore
 google-services.json
 
-_gh/
-_gh.msi
-_gh.zip
-
+# APK: only ship files under release/
+/*.apk

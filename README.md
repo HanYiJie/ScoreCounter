@@ -1,6 +1,14 @@
-# 计分器（ScoreCounter）
+﻿# 计分器（ScoreCounter）
 
 安卓计分 App + 桌面小部件。适合小米等 HyperOS / Android 手机。
+
+## 下载安装
+
+预编译包在 [release/](./release/) 目录：
+
+- [ScoreCounter-v1.2.0.apk](./release/ScoreCounter-v1.2.0.apk)
+
+也可在 GitHub Releases 下载。手机安装时需允许「未知来源」。
 
 ## 功能
 
@@ -11,9 +19,7 @@
 - 扣分：第 1 次 −1、第 2 次 −2… 递增，单次最多可配置（默认 −5）
 - 分数与规则本地保存，App 与小部件同步
 
-## 安装
-
-安装包可自行编译：
+## 自行编译
 
 ```bat
 gradlew.bat assembleDebug
