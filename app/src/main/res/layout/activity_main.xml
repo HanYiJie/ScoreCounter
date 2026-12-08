@@ -1,63 +1,63 @@
 <?xml version="1.0" encoding="utf-8"?>
 <LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    android:id="@+id/root"
     android:layout_width="match_parent"
     android:layout_height="match_parent"
     android:background="#0F1412"
     android:orientation="vertical"
-    android:padding="20dp">
+    android:paddingLeft="20dp"
+    android:paddingRight="20dp">
 
     <LinearLayout
+        android:id="@+id/topBar"
         android:layout_width="match_parent"
         android:layout_height="wrap_content"
         android:gravity="center_vertical"
-        android:orientation="horizontal">
+        android:orientation="horizontal"
+        android:paddingTop="8dp"
+        android:paddingBottom="8dp">
 
         <TextView
-            android:id="@+id/tvTitle"
-            android:layout_width="0dp"
+            android:id="@+id/btnUndo"
+            android:layout_width="wrap_content"
             android:layout_height="wrap_content"
-            android:layout_weight="1"
-            android:text="计分器 · 初始 100"
+            android:background="@drawable/bg_chip"
+            android:paddingLeft="14dp"
+            android:paddingTop="10dp"
+            android:paddingRight="14dp"
+            android:paddingBottom="10dp"
+            android:text="撤销"
             android:textColor="#8A968C"
-            android:textSize="14sp" />
+            android:textSize="13sp" />
+
+        <View
+            android:layout_width="0dp"
+            android:layout_height="1dp"
+            android:layout_weight="1" />
 
         <TextView
             android:id="@+id/btnEdit"
             android:layout_width="wrap_content"
             android:layout_height="wrap_content"
             android:layout_marginEnd="8dp"
-            android:background="@drawable/bg_reset_chip"
+            android:background="@drawable/bg_chip"
             android:paddingLeft="14dp"
-            android:paddingTop="8dp"
+            android:paddingTop="10dp"
             android:paddingRight="14dp"
-            android:paddingBottom="8dp"
+            android:paddingBottom="10dp"
             android:text="编辑"
             android:textColor="#D7C27A"
-            android:textSize="13sp" />
-
-        <TextView
-            android:id="@+id/btnAddWidget"
-            android:layout_width="wrap_content"
-            android:layout_height="wrap_content"
-            android:layout_marginEnd="8dp"
-            android:background="@drawable/bg_reset_chip"
-            android:paddingLeft="14dp"
-            android:paddingTop="8dp"
-            android:paddingRight="14dp"
-            android:paddingBottom="8dp"
-            android:text="小部件"
-            android:textColor="#8A968C"
             android:textSize="13sp" />
 
         <TextView
             android:id="@+id/btnReset"
             android:layout_width="wrap_content"
             android:layout_height="wrap_content"
-            android:background="@drawable/bg_reset_chip"
+            android:background="@drawable/bg_chip"
             android:paddingLeft="14dp"
-            android:paddingTop="8dp"
+            android:paddingTop="10dp"
             android:paddingRight="14dp"
-            android:paddingBottom="8dp"
+            android:paddingBottom="10dp"
             android:text="重置"
             android:textColor="#8A968C"
             android:textSize="13sp" />
@@ -66,7 +66,7 @@
     <LinearLayout
         android:layout_width="match_parent"
         android:layout_height="0dp"
-        android:layout_marginTop="16dp"
+        android:layout_marginTop="8dp"
         android:layout_marginBottom="16dp"
         android:layout_weight="1"
         android:background="@drawable/bg_score_card"
@@ -75,76 +75,61 @@
         android:padding="24dp">
 
         <TextView
-            android:layout_width="wrap_content"
+            android:id="@+id/tvDisplayTitle"
+            android:layout_width="match_parent"
             android:layout_height="wrap_content"
-            android:text="当前分数（长按可编辑）"
-            android:textColor="#8A968C"
-            android:textSize="15sp" />
+            android:gravity="start"
+            android:text="计分器"
+            android:textColor="#F2F5F1"
+            android:textSize="22sp"
+            android:textStyle="bold" />
 
         <TextView
             android:id="@+id/tvScore"
             android:layout_width="wrap_content"
             android:layout_height="wrap_content"
-            android:layout_marginTop="8dp"
+            android:layout_marginTop="20dp"
+            android:fontFamily="sans-serif-medium"
             android:text="100"
             android:textColor="#F2F5F1"
             android:textSize="96sp"
             android:textStyle="bold" />
 
-        <TextView
-            android:id="@+id/tvPlusRule"
+        <LinearLayout
+            android:id="@+id/streakDots"
             android:layout_width="wrap_content"
             android:layout_height="wrap_content"
             android:layout_marginTop="16dp"
-            android:text="加分每次 +1"
-            android:textColor="#8A968C"
-            android:textSize="14sp" />
+            android:gravity="center"
+            android:orientation="horizontal" />
 
-        <LinearLayout
+        <TextView
+            android:id="@+id/tvNextMinus"
             android:layout_width="wrap_content"
             android:layout_height="wrap_content"
-            android:layout_marginTop="6dp"
-            android:orientation="horizontal">
-
-            <TextView
-                android:layout_width="wrap_content"
-                android:layout_height="wrap_content"
-                android:text="下次扣分 "
-                android:textColor="#8A968C"
-                android:textSize="14sp" />
-
-            <TextView
-                android:id="@+id/tvNextMinus"
-                android:layout_width="wrap_content"
-                android:layout_height="wrap_content"
-                android:text="−1"
-                android:textColor="#D7C27A"
-                android:textSize="14sp"
-                android:textStyle="bold" />
-
-            <TextView
-                android:id="@+id/tvMinusRule"
-                android:layout_width="wrap_content"
-                android:layout_height="wrap_content"
-                android:text="（连扣递增，最多 −5）"
-                android:textColor="#8A968C"
-                android:textSize="14sp" />
-        </LinearLayout>
+            android:layout_marginTop="12dp"
+            android:text="下次 −1"
+            android:textColor="#D7C27A"
+            android:textSize="16sp"
+            android:textStyle="bold" />
     </LinearLayout>
 
     <LinearLayout
+        android:id="@+id/btnRow"
         android:layout_width="match_parent"
         android:layout_height="wrap_content"
-        android:orientation="horizontal">
+        android:orientation="horizontal"
+        android:paddingBottom="8dp">
 
         <LinearLayout
             android:id="@+id/btnMinus"
             android:layout_width="0dp"
             android:layout_height="112dp"
-            android:layout_marginEnd="7dp"
+            android:layout_marginEnd="8dp"
             android:layout_weight="1"
             android:background="@drawable/bg_btn_minus"
             android:clickable="true"
+            android:contentDescription="扣分"
             android:focusable="true"
             android:gravity="center"
             android:orientation="vertical">
@@ -170,10 +155,11 @@
             android:id="@+id/btnPlus"
             android:layout_width="0dp"
             android:layout_height="112dp"
-            android:layout_marginStart="7dp"
+            android:layout_marginStart="8dp"
             android:layout_weight="1"
             android:background="@drawable/bg_btn_plus"
             android:clickable="true"
+            android:contentDescription="加分"
             android:focusable="true"
             android:gravity="center"
             android:orientation="vertical">

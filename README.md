@@ -6,14 +6,15 @@
 
 预编译包在 [release/](./release/) 目录：
 
-- [ScoreCounter-v1.2.0.apk](./release/ScoreCounter-v1.2.0.apk)
+- [ScoreCounter-v1.3.0.apk](./release/ScoreCounter-v1.3.0.apk)
 
 也可在 GitHub Releases 下载。手机安装时需允许「未知来源」。
 
 ## 功能
 
 - App 内加减分、重置、编辑规则
-- 桌面小部件仅支持加减（不可重置）
+- 桌面小部件仅支持加减（不可重置，点分数不再打开 App）
+- 标题可自定义，并对齐方式可选：默认靠左 / 居中
 - 初始分默认 100
 - 加分：每次可配置（默认 +1）；加分后连扣进度可重置
 - 扣分：第 1 次 −1、第 2 次 −2… 递增，单次最多可配置（默认 −5）

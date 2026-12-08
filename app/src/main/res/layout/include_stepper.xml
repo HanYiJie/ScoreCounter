@@ -1,0 +1,44 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    android:layout_width="match_parent"
+    android:layout_height="48dp"
+    android:layout_marginTop="6dp"
+    android:background="@drawable/bg_score_card"
+    android:gravity="center_vertical"
+    android:orientation="horizontal"
+    android:paddingLeft="4dp"
+    android:paddingRight="4dp">
+
+    <TextView
+        android:id="@+id/btnStepMinus"
+        android:layout_width="48dp"
+        android:layout_height="40dp"
+        android:background="@drawable/bg_chip"
+        android:gravity="center"
+        android:text="−"
+        android:textColor="#F2F5F1"
+        android:textSize="22sp" />
+
+    <EditText
+        android:id="@+id/etStepValue"
+        android:layout_width="0dp"
+        android:layout_height="match_parent"
+        android:layout_weight="1"
+        android:background="@android:color/transparent"
+        android:gravity="center"
+        android:inputType="numberSigned"
+        android:text="0"
+        android:textColor="#F2F5F1"
+        android:textSize="18sp"
+        android:textStyle="bold" />
+
+    <TextView
+        android:id="@+id/btnStepPlus"
+        android:layout_width="48dp"
+        android:layout_height="40dp"
+        android:background="@drawable/bg_chip"
+        android:gravity="center"
+        android:text="+"
+        android:textColor="#F2F5F1"
+        android:textSize="22sp" />
+</LinearLayout>

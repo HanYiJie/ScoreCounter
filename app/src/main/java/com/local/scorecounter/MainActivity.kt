@@ -6,9 +6,15 @@ import android.os.Bundle
 import android.os.VibrationEffect
 import android.os.Vibrator
 import android.os.VibratorManager
+import android.view.Gravity
+import android.view.animation.DecelerateInterpolator
 import android.widget.Toast
 import androidx.appcompat.app.AlertDialog
 import androidx.appcompat.app.AppCompatActivity
+import androidx.core.view.ViewCompat
+import androidx.core.view.WindowCompat
+import androidx.core.view.WindowInsetsCompat
+import androidx.core.view.updatePadding
 import com.local.scorecounter.databinding.ActivityMainBinding
 
 class MainActivity : AppCompatActivity() {
@@ -17,13 +23,20 @@ class MainActivity : AppCompatActivity() {
 
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
+        WindowCompat.setDecorFitsSystemWindows(window, false)
         binding = ActivityMainBinding.inflate(layoutInflater)
         setContentView(binding.root)
+
+        ViewCompat.setOnApplyWindowInsetsListener(binding.root) { v, insets ->
+            val bars = insets.getInsets(WindowInsetsCompat.Type.systemBars())
+            v.updatePadding(top = bars.top, bottom = bars.bottom)
+            insets
+        }
 
         binding.btnPlus.setOnClickListener {
             if (!throttle()) return@setOnClickListener
             val state = ScoreStore.plus(this)
-            render(state)
+            render(state, animate = true)
             buzz()
             ScoreWidgetProvider.refreshAll(this)
         }
@@ -31,18 +44,28 @@ class MainActivity : AppCompatActivity() {
             if (!throttle()) return@setOnClickListener
             val before = ScoreStore.load(this).nextDeduction()
             val state = ScoreStore.minus(this)
-            render(state)
+            render(state, animate = true)
             buzz()
             toast("−$before")
             ScoreWidgetProvider.refreshAll(this)
+        }
+        binding.btnUndo.setOnClickListener {
+            val state = ScoreStore.undo(this)
+            if (state == null) {
+                toast("没有可撤销的操作")
+            } else {
+                render(state, animate = true)
+                toast("已撤销")
+                ScoreWidgetProvider.refreshAll(this)
+            }
         }
         binding.btnReset.setOnClickListener {
             val start = ScoreStore.loadConfig(this).startScore
             AlertDialog.Builder(this)
                 .setTitle("重置")
-                .setMessage("重置为 $start 分，并清空连扣进度？\n\n小部件上不能重置，只能在这里操作。")
+                .setMessage("重置为 $start 分，并清空连扣进度？")
                 .setPositiveButton("重置") { _, _ ->
-                    render(ScoreStore.reset(this))
+                    render(ScoreStore.reset(this), animate = true)
                     toast("已重置")
                     ScoreWidgetProvider.refreshAll(this)
                 }
@@ -52,50 +75,46 @@ class MainActivity : AppCompatActivity() {
         binding.btnEdit.setOnClickListener {
             startActivity(Intent(this, EditActivity::class.java))
         }
-        binding.btnAddWidget.setOnClickListener { showWidgetHelp() }
-        binding.tvScore.setOnLongClickListener {
-            startActivity(Intent(this, EditActivity::class.java))
-            true
-        }
 
-        render(ScoreStore.load(this))
+        render(ScoreStore.load(this), animate = false)
     }
 
     override fun onResume() {
         super.onResume()
-        render(ScoreStore.load(this))
+        render(ScoreStore.load(this), animate = false)
     }
 
-    private fun showWidgetHelp() {
-        AlertDialog.Builder(this)
-            .setTitle("添加桌面小部件")
-            .setMessage(
-                "小米请手动添加（系统通常不会弹确认框）：\n\n" +
-                    "1. 回到桌面，长按空白处\n" +
-                    "2. 点「小部件」\n" +
-                    "3. 搜索「计分器」\n" +
-                    "4. 拖「计分器加减」到桌面\n\n" +
-                    "小部件只能加减；重置和编辑请打开 App。"
-            )
-            .setPositiveButton("知道了", null)
-            .show()
-    }
-
-    private fun render(state: ScoreState) {
+    private fun render(state: ScoreState, animate: Boolean) {
         val cfg = state.config
-        binding.tvTitle.text = "${cfg.title} · 初始 ${cfg.startScore}"
+        binding.tvDisplayTitle.text = cfg.title
+        binding.tvDisplayTitle.gravity =
+            if (cfg.isTitleCenter()) Gravity.CENTER_HORIZONTAL else Gravity.START
         binding.tvScore.text = state.score.toString()
-        val d = state.nextDeduction()
-        binding.tvPlusRule.text = "加分每次 +${cfg.plusStep}"
-        binding.tvNextMinus.text = "−$d"
-        binding.tvMinusRule.text = "（连扣递增，最多 −${cfg.minusMax}）"
-        binding.tvMinusLabel.text = "本次 −$d"
+        binding.tvNextMinus.text = "下次 −${state.nextDeduction()}"
+        binding.tvMinusLabel.text = "本次 −${state.nextDeduction()}"
         binding.tvPlusLabel.text = "本次 +${cfg.plusStep}"
+        binding.btnMinus.contentDescription = "扣分 ${state.nextDeduction()} 分"
+        binding.btnPlus.contentDescription = "加分 ${cfg.plusStep} 分"
+        binding.btnUndo.alpha = if (ScoreStore.canUndo(this)) 1f else 0.35f
+
+        StreakDots.render(binding.streakDots, state.litStreakDots(), cfg.streakLevels())
+
+        if (animate) {
+            binding.tvScore.animate().cancel()
+            binding.tvScore.scaleX = 0.92f
+            binding.tvScore.scaleY = 0.92f
+            binding.tvScore.animate()
+                .scaleX(1f)
+                .scaleY(1f)
+                .setDuration(160)
+                .setInterpolator(DecelerateInterpolator())
+                .start()
+        }
     }
 
     private fun throttle(): Boolean {
         val now = System.currentTimeMillis()
-        if (now - lastClickAt < 120) return false
+        if (now - lastClickAt < 140) return false
         lastClickAt = now
         return true
     }
@@ -105,16 +124,16 @@ class MainActivity : AppCompatActivity() {
             if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.S) {
                 val vm = getSystemService(VibratorManager::class.java) ?: return
                 vm.defaultVibrator.vibrate(
-                    VibrationEffect.createOneShot(20, VibrationEffect.DEFAULT_AMPLITUDE)
+                    VibrationEffect.createOneShot(18, VibrationEffect.DEFAULT_AMPLITUDE)
                 )
             } else {
                 @Suppress("DEPRECATION")
                 val v = getSystemService(VIBRATOR_SERVICE) as Vibrator
                 if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.O) {
-                    v.vibrate(VibrationEffect.createOneShot(20, VibrationEffect.DEFAULT_AMPLITUDE))
+                    v.vibrate(VibrationEffect.createOneShot(18, VibrationEffect.DEFAULT_AMPLITUDE))
                 } else {
                     @Suppress("DEPRECATION")
-                    v.vibrate(20)
+                    v.vibrate(18)
                 }
             }
         } catch (_: Exception) {

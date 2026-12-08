@@ -6,6 +6,7 @@ import android.appwidget.AppWidgetProvider
 import android.content.ComponentName
 import android.content.Context
 import android.content.Intent
+import android.view.Gravity
 import android.widget.RemoteViews
 
 class ScoreWidgetProvider : AppWidgetProvider() {
@@ -50,15 +51,6 @@ class ScoreWidgetProvider : AppWidgetProvider() {
             ids.forEach { updateWidget(context, manager, it) }
         }
 
-        private fun openAppIntent(context: Context, requestCode: Int): PendingIntent {
-            return PendingIntent.getActivity(
-                context,
-                requestCode,
-                Intent(context, MainActivity::class.java).addFlags(Intent.FLAG_ACTIVITY_SINGLE_TOP),
-                PendingIntent.FLAG_UPDATE_CURRENT or PendingIntent.FLAG_IMMUTABLE,
-            )
-        }
-
         private fun updateWidget(
             context: Context,
             manager: AppWidgetManager,
@@ -69,15 +61,23 @@ class ScoreWidgetProvider : AppWidgetProvider() {
             val views = RemoteViews(context.packageName, R.layout.widget_score)
             views.setTextViewText(R.id.widgetTitle, cfg.title)
             views.setTextViewText(R.id.widgetScore, state.score.toString())
-            views.setTextViewText(R.id.widgetHint, "下次 −${state.nextDeduction()} · 点分数打开 App")
-            views.setTextViewText(R.id.widgetMinus, "−${state.nextDeduction()}")
-            views.setTextViewText(R.id.widgetPlus, "+${cfg.plusStep}")
+            StreakDots.renderWidget(views, state.litStreakDots(), cfg.streakLevels())
 
-            // 标题/分数进 App（重置、编辑只在 App）
-            val openApp = openAppIntent(context, 10 + appWidgetId)
-            views.setOnClickPendingIntent(R.id.widgetTitle, openApp)
-            views.setOnClickPendingIntent(R.id.widgetScore, openApp)
-            views.setOnClickPendingIntent(R.id.widgetHint, openApp)
+            val titleGravity = if (cfg.isTitleCenter()) {
+                Gravity.CENTER_HORIZONTAL or Gravity.CENTER_VERTICAL
+            } else {
+                Gravity.START or Gravity.CENTER_VERTICAL
+            }
+            views.setInt(R.id.widgetTitle, "setGravity", titleGravity)
+
+            views.setContentDescription(
+                R.id.widgetMinus,
+                "扣分 ${state.nextDeduction()} 分",
+            )
+            views.setContentDescription(
+                R.id.widgetPlus,
+                "加分 ${cfg.plusStep} 分",
+            )
 
             views.setOnClickPendingIntent(
                 R.id.widgetPlus,

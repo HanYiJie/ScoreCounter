@@ -4,8 +4,6 @@
     android:layout_width="match_parent"
     android:layout_height="match_parent"
     android:background="@drawable/bg_widget"
-    android:clickable="false"
-    android:focusable="false"
     android:orientation="vertical"
     android:padding="12dp">
 
@@ -28,19 +26,28 @@
         android:textSize="44sp"
         android:textStyle="bold" />
 
-    <TextView
-        android:id="@+id/widgetHint"
+    <LinearLayout
+        android:id="@+id/widgetDots"
         android:layout_width="match_parent"
         android:layout_height="wrap_content"
         android:gravity="center"
-        android:text="下次扣 −1"
-        android:textColor="#D7C27A"
-        android:textSize="12sp" />
+        android:orientation="horizontal"
+        android:paddingTop="4dp"
+        android:paddingBottom="6dp">
+
+        <ImageView android:id="@+id/dot1" android:layout_width="8dp" android:layout_height="8dp" android:layout_marginEnd="6dp" android:contentDescription="@null" android:src="@drawable/dot_off" />
+        <ImageView android:id="@+id/dot2" android:layout_width="8dp" android:layout_height="8dp" android:layout_marginEnd="6dp" android:contentDescription="@null" android:src="@drawable/dot_off" />
+        <ImageView android:id="@+id/dot3" android:layout_width="8dp" android:layout_height="8dp" android:layout_marginEnd="6dp" android:contentDescription="@null" android:src="@drawable/dot_off" />
+        <ImageView android:id="@+id/dot4" android:layout_width="8dp" android:layout_height="8dp" android:layout_marginEnd="6dp" android:contentDescription="@null" android:src="@drawable/dot_off" />
+        <ImageView android:id="@+id/dot5" android:layout_width="8dp" android:layout_height="8dp" android:layout_marginEnd="6dp" android:contentDescription="@null" android:src="@drawable/dot_off" />
+        <ImageView android:id="@+id/dot6" android:layout_width="8dp" android:layout_height="8dp" android:layout_marginEnd="6dp" android:contentDescription="@null" android:src="@drawable/dot_off" />
+        <ImageView android:id="@+id/dot7" android:layout_width="8dp" android:layout_height="8dp" android:layout_marginEnd="6dp" android:contentDescription="@null" android:src="@drawable/dot_off" />
+        <ImageView android:id="@+id/dot8" android:layout_width="8dp" android:layout_height="8dp" android:contentDescription="@null" android:src="@drawable/dot_off" />
+    </LinearLayout>
 
     <LinearLayout
         android:layout_width="match_parent"
         android:layout_height="wrap_content"
-        android:layout_marginTop="8dp"
         android:orientation="horizontal">
 
         <TextView
@@ -50,10 +57,11 @@
             android:layout_marginEnd="6dp"
             android:layout_weight="1"
             android:background="@drawable/bg_btn_minus"
+            android:contentDescription="扣分"
             android:gravity="center"
-            android:text="−1"
+            android:text="−"
             android:textColor="#FFFFFF"
-            android:textSize="18sp"
+            android:textSize="24sp"
             android:textStyle="bold" />
 
         <TextView
@@ -63,10 +71,11 @@
             android:layout_marginStart="6dp"
             android:layout_weight="1"
             android:background="@drawable/bg_btn_plus"
+            android:contentDescription="加分"
             android:gravity="center"
-            android:text="+1"
+            android:text="+"
             android:textColor="#FFFFFF"
-            android:textSize="18sp"
+            android:textSize="24sp"
             android:textStyle="bold" />
     </LinearLayout>
 </LinearLayout>

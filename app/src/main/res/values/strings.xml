@@ -2,6 +2,5 @@
 <resources>
     <string name="app_name">计分器</string>
     <string name="widget_name">计分器加减</string>
-    <string name="widget_description">桌面直接加减分，初始100，扣分1到5递增</string>
-    <string name="add_widget">添加到桌面小部件</string>
+    <string name="widget_description">桌面加减分；连扣进度灯；重置请打开 App</string>
 </resources>

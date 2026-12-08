@@ -8,6 +8,13 @@
         <item name="android:textSize">13sp</item>
     </style>
 
+    <style name="EditLabelTight">
+        <item name="android:layout_width">match_parent</item>
+        <item name="android:layout_height">wrap_content</item>
+        <item name="android:textColor">#8A968C</item>
+        <item name="android:textSize">13sp</item>
+    </style>
+
     <style name="EditField">
         <item name="android:layout_width">match_parent</item>
         <item name="android:layout_height">wrap_content</item>

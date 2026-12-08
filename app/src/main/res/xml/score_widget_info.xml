@@ -6,7 +6,7 @@
     android:minHeight="110dp"
     android:minResizeWidth="110dp"
     android:minResizeHeight="80dp"
-    android:previewImage="@mipmap/ic_launcher"
+    android:previewImage="@drawable/widget_preview"
     android:previewLayout="@layout/widget_score"
     android:resizeMode="horizontal|vertical"
     android:targetCellWidth="2"
