@@ -1,0 +1,34 @@
+# Gradle / Android
+.gradle/
+build/
+**/build/
+local.properties
+*.apk
+*.aab
+*.ap_
+*.dex
+captures/
+.externalNativeBuild/
+.cxx/
+
+# IDE
+.idea/
+*.iml
+.vscode/
+*.swp
+
+# Local tooling copies
+_gradle/
+gradle-*-bin.zip
+.DS_Store
+Thumbs.db
+
+# Keystores (never commit secrets)
+*.jks
+*.keystore
+google-services.json
+
+_gh/
+_gh.msi
+_gh.zip
+
